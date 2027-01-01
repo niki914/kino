@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kino"
+version = "0.1.0"
+description = "Minimal local MLX ASR engine, UDS daemon, CLI, and macOS push-to-talk client"
+requires-python = ">=3.11"
+dependencies = [
+    "mlx>=0.18.0",
+    "numpy",
+]
+
+[project.scripts]
+kino = "kino.cli.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
